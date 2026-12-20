@@ -1,129 +1,413 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2-Bed, 2-Bath Apartment for Rent</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: #f5f5f5;
-            color: #333;
-        }
-        header {
-            background: #4CAF50;
-            color: white;
-            padding: 20px 10px;
-            text-align: center;
-        }
-        .container {
-            width: 90%;
-            max-width: 900px;
-            margin: 20px auto;
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        h2 {
-            margin-top: 0;
-        }
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 10px;
-            margin: 20px 0;
-        }
-        .gallery img {
-            width: 100%;
-            border-radius: 6px;
-        }
-        .contact {
-            background: #e8f5e9;
-            padding: 15px;
-            border-left: 5px solid #4CAF50;
-            margin-top: 20px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="2-bedroom, 2-bath apartment for rent on Green Hollow Dr, Iselin, NJ">
+  <title>Green Hollow Apartment | Iselin, NJ</title>
+  <style>
+    :root {
+      --ink: #17221d;
+      --muted: #65736c;
+      --green: #1f7251;
+      --green-dark: #15583d;
+      --cream: #f7f5ef;
+      --white: #ffffff;
+      --line: #e4e6e1;
+      --gold: #d9a441;
+      --shadow: 0 18px 50px rgba(31, 50, 41, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+    button, input { font: inherit; }
+    a { color: inherit; }
+
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      background: rgba(247,245,239,.96);
+      border-bottom: 1px solid rgba(23,34,29,.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+    }
+    .brand {
+      text-decoration: none;
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+    }
+    .brand span { color: var(--green); }
+    nav { display: flex; gap: 28px; align-items: center; }
+    nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    nav a.active { color: var(--green); }
+    .nav-cta {
+      padding: 11px 16px;
+      border-radius: 999px;
+      color: white !important;
+      background: var(--green);
+    }
+
+    main { min-height: calc(100vh - 72px); }
+    .view { display: none; }
+    .view.active { display: block; }
+    .listing-hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 44px 24px 28px;
+    }
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+    h1 {
+      max-width: 760px;
+      margin: 12px 0 16px;
+      font-size: clamp(42px, 6vw, 74px);
+      line-height: .95;
+      letter-spacing: -2.5px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 620px;
+      line-height: 1.6;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 240px 240px;
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+      cursor: pointer;
+      background: #dde1db;
+    }
+    .hero-photo:first-child { grid-row: 1 / 3; }
+    .photo-count {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+    .photo-count img { display: block; }
+    .photo-count button {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: white;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(0,0,0,.18);
+    }
+
+    .details-layout {
+      max-width: 1180px;
+      margin: 24px auto 70px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 34px;
+      align-items: start;
+    }
+    .details h2 { font-size: 34px; margin: 0 0 20px; }
+    .fact-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+      margin-bottom: 30px;
+    }
+    .fact { text-align: center; border-right: 1px solid var(--line); }
+    .fact:last-child { border-right: 0; }
+    .fact strong { display: block; font-family: Georgia, serif; font-size: 25px; }
+    .fact span { color: var(--muted); font-size: 13px; }
+    .description {
+      color: #4f5d56;
+      line-height: 1.75;
+      font-size: 16px;
+    }
+    .amenities {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 26px 0;
+    }
+    .amenity {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      font-weight: 700;
+    }
+    .amenity::before { content: "✓"; color: var(--green); margin-right: 9px; }
+
+    .pricing-card {
+      position: sticky;
+      top: 96px;
+      background: var(--ink);
+      color: white;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .pricing-card .eyebrow { color: #96d5b7; }
+    .pricing-card h2 { font-size: 30px; margin: 10px 0 6px; }
+    .pricing-card .rent { font-family: Georgia, serif; font-size: 38px; margin: 18px 0 2px; }
+    .pricing-card .period { color: #bcc5c0; font-size: 13px; }
+    .actions { display: grid; gap: 10px; margin-top: 24px; }
+    .button {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.25);
+      text-decoration: none;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .button.primary { background: #25d366; color: #102419; border: 0; }
+    .button.secondary { background: transparent; color: white; }
+
+    .gallery-section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 24px 70px;
+    }
+    .gallery-section h2 { font-size: 34px; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10,15,12,.92);
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 12px; }
+    .lightbox button {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 38px;
+      cursor: pointer;
+    }
+    .lightbox .lightbox-arrow {
+      top: 50%;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.16);
+      font-size: 34px;
+      line-height: 48px;
+      transform: translateY(-50%);
+    }
+    .lightbox .previous { left: 24px; right: auto; }
+    .lightbox .next { right: 24px; }
+    .lightbox .close { top: 18px; right: 22px; }
+
+    @media (max-width: 850px) {
+      .topbar { height: 64px; padding: 0 18px; }
+      .listing-hero { padding: 30px 18px 20px; }
+      .hero-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 260px 170px; }
+      .hero-photo:first-child { grid-column: 1 / 3; grid-row: auto; }
+      .details-layout { grid-template-columns: 1fr; padding: 0 18px; }
+      .pricing-card { position: static; }
+      .gallery-section { padding: 8px 18px 50px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .brand { font-size: 18px; }
+      h1 { font-size: 44px; letter-spacing: -1.5px; }
+      .hero-grid { grid-template-columns: 1fr; grid-template-rows: 260px 180px; }
+      .hero-photo:first-child { grid-column: auto; }
+      .fact-row { grid-template-columns: 1fr; gap: 12px; }
+      .fact { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+      .fact:last-child { border-bottom: 0; }
+      .amenities, .gallery { grid-template-columns: 1fr; }
+      .gallery img { height: 250px; }
+      .lightbox .lightbox-arrow { width: 44px; height: 44px; font-size: 28px; }
+      .lightbox .previous { left: 8px; }
+      .lightbox .next { right: 8px; }
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <a class="brand" href="#listing">Green <span>Hollow</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#listing" class="active">Listing</a>
+    </nav>
+  </header>
 
-<header>
-    <h1>2-Bed, 2-Bath Semi-Furnished Apartment for Rent</h1>
-</header>
+  <main>
+    <section id="listing-view" class="view active" aria-label="Property listing">
+      <div class="listing-hero">
+        <div class="eyebrow">For rent · Iselin, New Jersey</div>
+        <h1>Room to breathe, close to the city.</h1>
+        <p class="subtitle">A comfortable 2-bedroom, 2-bath apartment with modern finishes, an in-unit laundry, and convenient access to NYC.</p>
 
-<div class="container">
-    <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 8px; padding: 20px; margin-bottom: 20px; text-align: center;">
-        <h2 style="margin-top: 0; color: #856404;">📋 Green Hollow Dr, Iselin NJ</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 15px;">
-            <div>
-                <p style="margin: 5px 0; font-size: 14px; color: #666;"><strong>Available Date</strong></p>
-                <p style="margin: 5px 0; font-size: 24px; color: #856404; font-weight: bold;">January 1, 2026</p>
-            </div>
-            <div>
-                <p style="margin: 5px 0; font-size: 14px; color: #666;"><strong>Monthly Rent</strong></p>
-                <p style="margin: 5px 0; font-size: 24px; color: #856404; font-weight: bold;">$2,500</p>
-            </div>
-            <div>
-                <p style="margin: 5px 0; font-size: 14px; color: #666;"><strong>Security Deposit</strong></p>
-                <p style="margin: 5px 0; font-size: 24px; color: #856404; font-weight: bold;">$3,750 (1.5X)</p>
-            </div>
+        <div class="hero-grid">
+          <img class="hero-photo" src="images/12.jpg" alt="Apartment living area">
+          <img class="hero-photo" src="images/2.jpg" alt="Apartment interior">
+          <div class="photo-count">
+            <img class="hero-photo" src="images/3.jpg" alt="Apartment bedroom">
+            <button type="button" id="view-all">View all photos</button>
+          </div>
         </div>
-    </div>
+      </div>
 
-    <h2>🏡 Comfort, Convenience & Modern Living</h2>
-    <p>
-        Live comfortably in this beautiful <strong>2-bedroom, 2-bath apartment</strong> located in a prime area with 
-        excellent <strong>public transport options to NYC</strong>.
-    </p>
+      <div class="details-layout">
+        <article class="details">
+          <h2>About this home</h2>
+          <div class="fact-row">
+            <div class="fact"><strong>2</strong><span>Bedrooms</span></div>
+            <div class="fact"><strong>2</strong><span>Bathrooms</span></div>
+            <div class="fact"><strong>Feb 1, 2027</strong><span>Available</span></div>
+          </div>
+          <p class="description">Live comfortably in this beautiful semi-furnished apartment at Green Hollow Dr in a prime, well-connected Iselin neighborhood. The airy layout includes a private balcony and in-unit washer and dryer, with shops, restaurants, parks, and public transportation close by.</p>
+          <div class="amenities">
+            <div class="amenity">Private balcony</div>
+            <div class="amenity">In-unit washer & dryer</div>
+            <div class="amenity">Semi-furnished</div>
+            <div class="amenity">NYC transit access</div>
+          </div>
+        </article>
 
-    <h3>✨ Features:</h3>
-    <ul>
-        <li><strong>2 Spacious Bedrooms & 2 Full Bathrooms</strong></li>
-        <li><strong>Private Balcony</strong> – Perfect for morning coffee or evening relaxation</li>
-        <li><strong>Semi-Furnished</strong> – Move-in ready</li>
-        <li><strong>In-Unit Washer & Dryer</strong> – No laundromat needed</li>
-        <li>Modern, airy layout with updated finishes</li>
-    </ul>
+        <aside class="pricing-card">
+          <div class="eyebrow">Monthly rent</div>
+          <div class="rent">$2,500</div>
+          <div class="period">Security deposit: $3,750 (1.5x)</div>
+          <div class="actions">
+            <a class="button primary" href="https://wa.me/17325967926?text=Hi%2C%20I%27m%20interested%20in%20the%20Green%20Hollow%20Dr%20apartment." target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+        </aside>
+      </div>
 
-    <h3>🚆 Perfect for Commuters:</h3>
-    <ul>
-        <li>Minutes away from convenient bus/train stations to <strong>NYC</strong></li>
-        <li>Quick commute for work, dining, and shopping</li>
-    </ul>
+      <section class="gallery-section" id="gallery">
+        <h2>Explore the apartment</h2>
+        <div class="gallery" id="gallery-grid"></div>
+      </section>
+    </section>
 
-    <h3>📍 Location Highlights:</h3>
-    <ul>
-        <li>Prime neighborhood with shops, restaurants, and parks</li>
-        <li>Quiet, residential, and well-connected</li>
-    </ul>
+  </main>
 
-    <h3>📸 Photo Gallery</h3>
-    <div class="gallery">
-        <!-- PHOTOS WILL BE INSERTED HERE -->
-        <img src="images/12.jpg" alt="Apartment Photo 12">
-        <img src="images/2.jpg" alt="Apartment Photo 2">
-        <img src="images/3.jpg" alt="Apartment Photo 3">
-        <img src="images/7.jpg" alt="Apartment Photo 7">
-        <img src="images/5.jpg" alt="Apartment Photo 5">
-        <img src="images/6.jpg" alt="Apartment Photo 6">
-        <img src="images/1.jpg" alt="Apartment Photo 1">
-        <img src="images/4.jpg" alt="Apartment Photo 4">
-        <img src="images/8.jpg" alt="Apartment Photo 8">
-        <img src="images/9.jpg" alt="Apartment Photo 9">
-        <img src="images/10.jpg" alt="Apartment Photo 10">
-        
-        
-    </div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <button type="button" id="close-lightbox" class="close" aria-label="Close photo preview">×</button>
+    <button type="button" id="previous-photo" class="lightbox-arrow previous" aria-label="Previous photo">‹</button>
+    <img id="lightbox-image" src="" alt="Expanded apartment view">
+    <button type="button" id="next-photo" class="lightbox-arrow next" aria-label="Next photo">›</button>
+  </div>
 
-    <div class="contact">
-        <h3>📞 Contact Information</h3>
-        <p><strong>For more details or to schedule a tour:</strong><br>
-        Call or text: <strong>+1 (732) 596-7926</strong></p>
-    </div>
-</div>
+  <script>
+    const photos = [
+      ["1.jpg", "Apartment photo 1"], ["2.jpg", "Apartment photo 2"],
+      ["3.jpg", "Apartment photo 3"], ["4.jpg", "Apartment photo 4"],
+      ["5.jpg", "Apartment photo 5"], ["6.jpg", "Apartment photo 6"],
+      ["7.jpg", "Apartment photo 7"], ["8.jpg", "Apartment photo 8"],
+      ["9.jpg", "Apartment photo 9"], ["10.jpg", "Apartment photo 10"],
+      ["11.jpg", "Apartment photo 11"], ["12.jpg", "Apartment photo 12"]
+    ];
 
+    const gallery = document.getElementById("gallery-grid");
+    photos.forEach(([file, alt], index) => {
+      const image = document.createElement("img");
+      image.src = `images/${file}`;
+      image.alt = alt;
+      image.loading = "lazy";
+      image.addEventListener("click", () => openLightbox(index));
+      gallery.appendChild(image);
+    });
+
+    document.querySelectorAll(".hero-photo").forEach(image => {
+      image.addEventListener("click", () => {
+        const file = image.src.split("/").pop();
+        const index = photos.findIndex(([photoFile]) => photoFile === file);
+        openLightbox(index >= 0 ? index : 0);
+      });
+    });
+
+    let lightboxIndex = 0;
+
+    function openLightbox(index) {
+      lightboxIndex = (index + photos.length) % photos.length;
+      const [file, alt] = photos[lightboxIndex];
+      const lightbox = document.getElementById("lightbox");
+      const image = document.getElementById("lightbox-image");
+      image.src = `images/${file}`;
+      image.alt = alt;
+      lightbox.classList.add("open");
+    }
+
+    function changePhoto(offset) {
+      openLightbox(lightboxIndex + offset);
+    }
+
+    document.getElementById("close-lightbox").addEventListener("click", () => {
+      document.getElementById("lightbox").classList.remove("open");
+    });
+    document.getElementById("previous-photo").addEventListener("click", () => changePhoto(-1));
+    document.getElementById("next-photo").addEventListener("click", () => changePhoto(1));
+    document.getElementById("lightbox").addEventListener("click", event => {
+      if (event.target.id === "lightbox") event.currentTarget.classList.remove("open");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") document.getElementById("lightbox").classList.remove("open");
+      if (event.key === "ArrowLeft") changePhoto(-1);
+      if (event.key === "ArrowRight") changePhoto(1);
+    });
+    document.getElementById("view-all").addEventListener("click", () => {
+      document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
 </body>
 </html>
